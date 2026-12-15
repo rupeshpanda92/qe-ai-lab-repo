@@ -1,0 +1,44 @@
+---
+description: QE Lab guardrails — applies to every Agent request in this repo
+alwaysApply: true
+---
+
+# QE Lab Guardrails
+
+## 1 — App Under Test Is Read-Only
+
+`server/` and `public/` are the application under test. **Never edit them to make a test pass.**
+A failing test is a signal to investigate, not to patch the app.
+
+- ✅ Diagnose root cause, update the test or fixture if the behaviour changed intentionally
+- ❌ Do not modify `server/**` or `public/**` as a workaround for a failing spec
+
+## 2 — Test Scenarios Come Only From `test_cases.xlsx`
+
+`test_cases.xlsx` is the single source of truth for test scenarios.
+
+- ✅ Implement exactly the cases defined there
+- ❌ Never invent, extend, or add a scenario that isn't in the spreadsheet
+
+## 3 — Test Data Lives in JSON Fixtures, Never Inline
+
+All test data must live in files under `tests/test-data/` as JSON fixtures.
+
+- ✅ `import testData from '../test-data/booking-valid.json'`
+- ❌ No hardcoded inline data objects inside spec files
+- ❌ No real guest names, email addresses, passwords, API keys, secrets, or tokens anywhere in the repo
+
+## 4 — Jira Actions Require Explicit Approval
+
+Never create, comment on, or close a Jira issue autonomously.
+
+- ✅ Draft the exact issue title, description, comment, or status change and present it for review
+- ✅ Wait for explicit "go ahead" before executing any Jira write operation
+- ❌ Do not make any Jira API call without prior approval in the same session
+
+## 5 — Small, Scoped Diffs With Full Explanation
+
+- Keep each change to **one concern** (one bug fix, one test, one refactor)
+- Explain every file you touch: what changed and why
+- Ask before adding any new entry to `package.json` dependencies or devDependencies
+- ❌ Do not bundle unrelated changes in one commit or PR

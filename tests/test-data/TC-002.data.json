@@ -1,0 +1,14 @@
+{
+  "testCaseId": "TC-002",
+  "path": "/rooms.html?propertyId=BLR-001",
+  "preconditions": "Breezewood Hotels app is running (any mode); seeded property BLR-001 has at least one available room.",
+  "data": {
+    "guestName": "Asha Rao",
+    "guestEmail": "asha.rao@example.com",
+    "guestPhone": "+91-9876543210"
+  },
+  "expected": {
+    "propertyName": "Breezewood Residency Bengaluru",
+    "confirmationDates": "2026-12-10 to 2026-12-12"
+  }
+}

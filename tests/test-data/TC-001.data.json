@@ -1,0 +1,15 @@
+{
+  "testCaseId": "TC-001",
+  "path": "/index.html",
+  "preconditions": "Breezewood Hotels app is running (any mode); seeded property BLR-001 (Breezewood Residency Bengaluru) is available.",
+  "data": {
+    "destination": "Bengaluru",
+    "checkIn": "2026-12-10",
+    "checkOut": "2026-12-12",
+    "rooms": "1",
+    "adults": "2"
+  },
+  "expected": {
+    "propertyName": "Breezewood Residency Bengaluru"
+  }
+}
