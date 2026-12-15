@@ -31,7 +31,7 @@ jobs:
 
       # ── 4. Install Playwright browsers ───────────────────────────────────
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium firefox webkit
 
       # ── 5. Start app in baseline mode ────────────────────────────────────
       - name: Start Breezewood Hotels (baseline mode)
